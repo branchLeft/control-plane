@@ -9,8 +9,11 @@
 /LICENSE                  @branchLeft/branchleft-admin
 
 # Agent instructions and hooks: changing these changes what every agent does here.
-/CLAUDE.md                @branchLeft/branchleft-admin
+**/CLAUDE.md              @branchLeft/branchleft-admin
 /.claude/                 @branchLeft/branchleft-admin
+
+# Rulesets are barriers wherever they are defined.
+**/*ruleset*             @branchLeft/branchleft-admin
 
 # All workflows and composite actions: a new workflow file would otherwise be
 # unowned, and could add a deploy or publish step that merges without the owner.
