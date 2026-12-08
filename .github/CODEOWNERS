@@ -1,15 +1,21 @@
 # Owners follow what a path does, not the whole tree.
 # The owner reviews a path that is a barrier on agents, or the owner's own
 # human-facing text. Everything else is merged by agents on review and green checks.
-# Barriers here: files that switch a check off or lower it, workflows that enforce
-# a required check, and the files that set how agents work in this repo.
+# Barriers here: files that switch a check off or lower it, workflows and actions
+# that gate or publish, and the files that set how agents work in this repo.
 
 # Human-facing text the owner writes.
 /README.md                @branchLeft/branchleft-admin
 /LICENSE                  @branchLeft/branchleft-admin
 
-# Agent instructions: changing these changes what every agent does here.
+# Agent instructions and hooks: changing these changes what every agent does here.
 /CLAUDE.md                @branchLeft/branchleft-admin
+/.claude/                 @branchLeft/branchleft-admin
+
+# All workflows and composite actions: a new workflow file would otherwise be
+# unowned, and could add a deploy or publish step that merges without the owner.
+/.github/workflows/       @branchLeft/branchleft-admin
+/.github/actions/         @branchLeft/branchleft-admin
 
 # Shared lines, synced from branchLeft/standards templates/codeowners (SYNC-1).
 # They must stay the last lines of this file, in order. Add repo lines above them only.
